@@ -35,6 +35,7 @@ export const personalInfo = {
   social: {
     github: "https://github.com/vipinsao",
     linkedin: "https://www.linkedin.com/in/vipinsao",
+    contra: "https://contra.com/vipinsao",
     twitter: "https://twitter.com/vipinSao1",
     leetcode: "https://leetcode.com/u/vipinsao/",
   },

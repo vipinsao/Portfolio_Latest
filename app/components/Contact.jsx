@@ -5,6 +5,7 @@ import Section from "./Section";
 const channels = [
   { key: "linkedin", label: "LinkedIn", handle: "in/vipinsao" },
   { key: "github", label: "GitHub", handle: "@vipinsao" },
+  { key: "contra", label: "Freelance", handle: "contra.com/vipinsao" },
 ];
 
 /**
