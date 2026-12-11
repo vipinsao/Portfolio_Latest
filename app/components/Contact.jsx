@@ -24,7 +24,7 @@ export default function Contact() {
     <Section
       id="contact"
       eyebrow="Contact"
-      title="Open to remote roles, available now."
+      title="Open to full-time remote roles."
     >
       <div className="grid gap-12 sm:gap-16 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0">

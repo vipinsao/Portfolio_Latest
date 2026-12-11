@@ -22,14 +22,14 @@ export const personalInfo = {
     "https://drive.google.com/file/d/1LoRU1KJxUrnphECCxJfo_2cnmJ9jniA2/view",
   availability: {
     short:
-      "Open to remote roles worldwide, full-time, available now — based in India (UTC+5:30).",
-    base: "I work 10:00–19:00 IST as standard.",
+      "Open to full-time remote roles — based in India (UTC+5:30).",
+    base: "I work 09:00–18:00 IST as standard.",
     overlap: [
-      "~6.5h daily overlap with Central European hours",
-      "US East Coast mornings — 09:00–12:00 ET is 18:30–21:30 my time",
+      "~4.5–5.5h daily overlap with Central European hours (depending on daylight saving)",
+      "~6.5h with Singapore and ~3.5–4.5h with the UK",
     ],
     caveat:
-      "US Pacific hours I can’t cover honestly, so I won’t claim them.",
+      "My standard day does not overlap US working hours, so with US teams I work best where the team is async-first.",
   },
   social: {
     github: "https://github.com/vipinsao",
@@ -147,20 +147,20 @@ export const caseStudies = [
     index: "03",
     title: "Auth Service",
     summary:
-      "A standalone authentication service in TypeScript: RS256 access tokens, rotating refresh tokens with reuse detection, password reset, email verification and role-based access control, backed by PostgreSQL.",
-    headline: { value: "93", unit: "tests", note: "against a PostgreSQL the repo starts itself" },
+      "A standalone authentication service in TypeScript with a React demo UI: RS256 access tokens, rotating refresh tokens with reuse detection, password reset, email verification and role-based access control, backed by PostgreSQL.",
+    headline: { value: "104", unit: "tests", note: "against a PostgreSQL the repo starts itself" },
     problem:
       "Most portfolio auth is a login form over a users table. The parts that actually decide whether a session is safe — what happens when a refresh token is replayed, whether login answers faster for an address that does not exist, whether the rate limiter can be handed a fresh budget by setting a header — are the parts usually skipped.",
     built:
       "A refresh token carries the id of its own row, and rows issued from one login share a family id. Refreshing burns the presented row and issues its successor. If an already-rotated token is presented again the service cannot tell theft from replay, so it revokes the whole family and forces a fresh login — while leaving a different session of the same user untouched. The layering is deliberate: `app.ts` builds the Express application and nothing else, which is what lets the integration tests drive it with supertest without binding a port.",
     measured: [
-      "93 tests, mostly integration through supertest — and the repository brings its own PostgreSQL via `embedded-postgres`, so there is no Docker, no system package and no account between a clone and a green suite",
+      "104 tests, mostly integration through supertest — and the repository brings its own PostgreSQL via `embedded-postgres`, so there is no Docker, no system package and no account between a clone and a green suite",
       "The rate-limiter bypass was proven before it was fixed: 60 logins with unique forged `X-Forwarded-For` headers returned 40 × 429 unset, and 0 × 429 with trust-proxy misconfigured",
       "19 advisories (1 critical, 10 high, 6 moderate, 2 low) taken to `found 0 vulnerabilities`, at a cost of 52 transitive packages moved in one step",
       "Rotation, reuse detection revoking a family while a sibling session survives, the login timing oracle staying closed, the lockout schedule and RBAC are each covered by a test rather than asserted in a README",
     ],
     change:
-      "Docker Compose and the CI workflow have not been executed as such — Docker was not available where this was built, so the image build and healthcheck ordering are unexercised. And the progressive lockout trades a hard-to-exploit credential attack for an easy-to-exploit availability one: an attacker willing to keep sending traffic can hold an account at the 15-minute cap. Both are at the bottom of the README rather than left to be discovered.",
+      "Docker Compose has not been executed as such — Docker was not available where this was built, so the image build and healthcheck ordering are unexercised (the CI workflow does run on GitHub Actions, and is green). And the progressive lockout trades a hard-to-exploit credential attack for an easy-to-exploit availability one: an attacker willing to keep sending traffic can hold an account at the 15-minute cap. Both are at the bottom of the README rather than left to be discovered.",
     stack: [
       "TypeScript",
       "Express 5",
@@ -171,7 +171,7 @@ export const caseStudies = [
       "Supertest",
       "Docker",
     ],
-    repo: "https://github.com/vipinsao/mern-auth-service",
+    repo: "https://github.com/vipinsao/auth-service",
     demo: null,
     image: null,
   },
@@ -218,18 +218,19 @@ export const experience = [
       "In-house operations platform for a US e-commerce business selling on five marketplaces across the US and Canada",
     period: "Dec 2025 — Present",
     bullets: [
-      "Sole author of five production subsystems, and of about 97% of the commits (171 of 176) to a fifteen-tab analytics dashboard. Between December 2025 and August 2026 that came to 2,000+ commits and 200+ SQL migrations of my own.",
-      "Shipped Claude API features where the model is never the last line of defence: Claude Haiku ranks price-matched competitors, with a deterministic fallback when it is unavailable; a weekly Claude vision pass flags listings whose images show the wrong product; and review analysis drops any number that does not appear in the source text.",
-      "Built pricing and Ads recommenders in which the model only proposes: hard floor, ceiling, margin and daily-change limits, a dry run, and a human approve-then-push step — 48 live pricing recommendations, 0 guardrail violations. After one automated listing write collapsed a product’s 9 images to 2, added a fail-closed gate on automated Amazon listing writes; it is unit-verified, but its revert path has not been rehearsed on a live listing.",
-      "Own order tracking and shipments: find, root-cause and fix production bugs, working with parallel Claude Code agents and an independent QA pass on each fix — 16 tracked bugs closed, including shipping labels bought against stock that did not exist and an order sync timing out on 110,926 rows.",
-      "Traced a dashboard that had been confidently wrong for months to a paginated query looping over ranged offsets with no ORDER BY. Pages overlapped, so after de-duplication the result was 11.4% short, revenue read 12.5% low, and the period-over-period trend read −8.2% where the truth was −14.9%. Fixed, then written up as a standing audit rule for every other ranged pagination loop in the codebase.",
-      "Proved two separate causes behind an SMS pipeline that had been failing about 97% of sends for four weeks — non-production workers claiming production queue rows, and a sender number never attached to the messaging service — and fixed both. Built a Postgres-backed atomic budget governor for a 5,000-request monthly vendor plan that one uncapped job was burning in about two days, and routed all seven consumers through it.",
+      "Build and maintain the company’s internal operations platform (TypeScript, Node.js, Express, React, PostgreSQL) that runs sales, ads, pricing and fulfillment on five marketplaces in the US and Canada.",
+      "Primary author of the Marketing Intelligence dashboard: a competitor tracker for Amazon, Wayfair and Home Depot built on real SP-API sales data, plus an AI miner that pulls recurring complaints from competitors’ 1- to 3-star reviews.",
+      "Built an Amazon Ads (PPC) console and a margin-based pricing flow where AI only recommends: guardrails, what-if previews and human approval before any write to Amazon (48 live price recommendations, 0 guardrail violations).",
+      "Built SKU profitability reports from Amazon DataKiosk that match Seller Central; cut the API health scorecard’s load time from 26.4s to 2.7s; wrote 140+ SQL migrations.",
+      "Own order tracking and shipments: closed 16 tracked production bugs, removed 1,457 units of phantom stock from Shopify listings, and shipped a supplier messaging module with 433 tests.",
+      "Added Claude API features with safety checks: competitor matching that falls back to rules, a weekly vision check that flags wrong product images, and review summaries that drop any number not in the source text.",
+      "Build daily with Claude Code (AI coding agent), and review and test every change before release.",
     ],
   },
   {
     id: "independent",
-    role: "Independent Full-Stack Developer",
-    company: "Self-directed projects and open source",
+    role: "Self-directed learning and projects",
+    company: "Independent Projects & Open Source",
     context: null,
     period: "Jul 2023 — Dec 2025",
     bullets: [
