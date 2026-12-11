@@ -26,7 +26,6 @@ export const personalInfo = {
     base: "I work 10:00–19:00 IST as standard.",
     overlap: [
       "~6.5h daily overlap with Central European hours",
-      "~4.5h with Japan",
       "US East Coast mornings — 09:00–12:00 ET is 18:30–21:30 my time",
     ],
     caveat:
