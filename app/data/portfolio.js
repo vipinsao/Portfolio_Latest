@@ -111,13 +111,13 @@ export const caseStudies = [
     title: "Smart Ingredient Analyzer",
     summary:
       "Photograph a food label: OCR reads it, hybrid retrieval looks each ingredient up in a committed Open Food Facts corpus, and every verdict has to cite the passage it came from — or the ingredient is reported as uncovered.",
-    headline: { value: "95%", unit: "recall@5", note: "over 58 hand-labelled questions" },
+    headline: { value: "95%", unit: "recall@5", note: "38 of 40 answerable test questions" },
     problem:
       "The first version asked a language model “is this ingredient harmful?” and rendered the reply. For a food-safety tool that is the wrong shape of output: unattributable, different between identical requests, and confidently wrong about ingredients it knows nothing about.",
     built:
       "Two retrievers fused with weighted Reciprocal Rank Fusion, both hand-rolled: BM25 over passage text plus aliases (labels write INS211 / E211 / E 211 for the same additive, so a lexical index matters), and dense cosine over all-MiniLM-L6-v2 embeddings. No vector database — 839 chunks × 384 dimensions is ~322k multiply-adds per query, smaller than the JSON parsing around it. A verdict citing a passage id that was never in the prompt is rejected and re-asked; an ingredient the corpus does not describe comes back in an `uncovered` list with the reason attached. Allergen flags and the health score are arithmetic, never asked of the model.",
     measured: [
-      "recall@5 of 95% over 58 hand-labelled questions — `npm run eval`, six seconds, no API key and no network",
+      "recall@5 of 95% (38 of the 40 answerable questions in a 58-question labelled set) — `npm run eval`, six seconds, no API key and no network",
       "Abstention precision 100% (0 of 40 answerable questions wrongly refused); recall 72% (13 of 18 out-of-corpus questions refused)",
       "The ablation is published including the result it did not want: hybrid matches BM25 alone at 83/95/95% for recall@1/@3/@5, and dense-only manages 48/73/78%",
       "OCR pre-processing raises Tesseract’s own confidence from 54 to 65 on the committed sample label — one image on one machine, not a benchmark",
@@ -215,14 +215,13 @@ export const experience = [
       "In-house operations platform for a US e-commerce business selling on five marketplaces across the US and Canada",
     period: "Dec 2025 — Present",
     bullets: [
-      "Build and maintain a production e-commerce operations platform (TypeScript, React, Node.js, Express, PostgreSQL) that runs sales, advertising, pricing and fulfillment on five marketplaces in the US and Canada.",
-      "Cut the API health dashboard’s load time from 26.4s to 2.7s: timed each step, moved the counting of 32,000+ rows from Node.js into PostgreSQL functions, and ran independent queries in parallel.",
-      "Main developer of the Marketing Intelligence dashboard: tracks competitors on Amazon, Wayfair and Home Depot alongside real Amazon SP-API sales data, and uses AI to find recurring complaints in 1- to 3-star competitor reviews.",
-      "Built an Amazon Ads (PPC) console that suggests bids from each product’s profit margin, and a pricing tool with guardrails, what-if previews and human approval before any write (48 recommendations on live data, 0 guardrail violations).",
-      "Own order tracking and shipping: fixed 19 tracked production bugs, mostly in marketplace and inventory syncs, and stopped Shopify from advertising 1,457 units that could not be shipped.",
-      "Built SKU profit reports on Amazon DataKiosk with sales totals that match Seller Central; wrote 150+ SQL migrations.",
-      "Built a supplier messaging page that shows SMS, WhatsApp and email in one thread; the module ships with 433 passing tests.",
-      "Added Claude API features backed by checks in code: rules reject wrong competitor matches, a weekly image check flags wrong product photos, and review summaries drop any number not in the source.",
+      "Build and maintain a production operations platform in TypeScript, React, Node.js, Express and PostgreSQL that runs sales, ads, pricing and fulfillment across five marketplaces in the US and Canada.",
+      "Cut a monitoring dashboard’s load time from 26.4s to 2.7s: it was fetching 32,000+ rows page by page only to count them. Moved the counting into PostgreSQL functions and ran independent queries in parallel.",
+      "Stopped Shopify from selling 1,457 units it could not ship: traced them to locations that only mirror other warehouses, then corrected those with a script that has a dry run, a snapshot, rollback and read-back checks.",
+      "Fixed shipping-label purchases that failed on API rate limits (HTTP 429): moved all 70 call sites to one throttled client that only retries when a repeat purchase is impossible.",
+      "Main developer of a competitor-tracking dashboard (Amazon, Wayfair, Home Depot); replaced estimated sales for the company’s own products with real Amazon SP-API data.",
+      "Wrote about 150 SQL migrations, and built SKU profit reports whose sales totals match Amazon Seller Central.",
+      "Built an AI pricing tool on the Claude API: code holds every suggested price to margin and daily-change limits, and a person must approve it before it can be sent to Amazon.",
     ],
   },
   {
