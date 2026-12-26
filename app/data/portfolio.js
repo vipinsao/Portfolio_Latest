@@ -136,10 +136,7 @@ export const caseStudies = [
       "Zod",
     ],
     repo: "https://github.com/vipinsao/Smart-Ingredient-Analyzer",
-    // No demo link, on purpose: the deployment that used to be linked runs the
-    // pre-retrieval build, which is the version this case study is about
-    // replacing.
-    demo: null,
+    demo: "https://smart-ingredient-analyzer.vercel.app",
     image: "/images/smart-ingredient.png",
   },
   {
@@ -218,13 +215,14 @@ export const experience = [
       "In-house operations platform for a US e-commerce business selling on five marketplaces across the US and Canada",
     period: "Dec 2025 — Present",
     bullets: [
-      "Build and maintain the company’s internal operations platform (TypeScript, Node.js, Express, React, PostgreSQL) that runs sales, ads, pricing and fulfillment on five marketplaces in the US and Canada.",
-      "Primary author of the Marketing Intelligence dashboard: a competitor tracker for Amazon, Wayfair and Home Depot built on real SP-API sales data, plus an AI miner that pulls recurring complaints from competitors’ 1- to 3-star reviews.",
-      "Built an Amazon Ads (PPC) console and a margin-based pricing flow where AI only recommends: guardrails, what-if previews and human approval before any write to Amazon (48 live price recommendations, 0 guardrail violations).",
-      "Built SKU profitability reports from Amazon DataKiosk that match Seller Central; cut the API health scorecard’s load time from 26.4s to 2.7s; wrote 140+ SQL migrations.",
-      "Own order tracking and shipments: closed 16 tracked production bugs, removed 1,457 units of phantom stock from Shopify listings, and shipped a supplier messaging module with 433 tests.",
-      "Added Claude API features with safety checks: competitor matching that falls back to rules, a weekly vision check that flags wrong product images, and review summaries that drop any number not in the source text.",
-      "Build daily with Claude Code (AI coding agent), and review and test every change before release.",
+      "Build and maintain a production e-commerce operations platform (TypeScript, React, Node.js, Express, PostgreSQL) that runs sales, advertising, pricing and fulfillment on five marketplaces in the US and Canada.",
+      "Cut the API health dashboard’s load time from 26.4s to 2.7s: timed each step, moved the counting of 32,000+ rows from Node.js into PostgreSQL functions, and ran independent queries in parallel.",
+      "Main developer of the Marketing Intelligence dashboard: tracks competitors on Amazon, Wayfair and Home Depot alongside real Amazon SP-API sales data, and uses AI to find recurring complaints in 1- to 3-star competitor reviews.",
+      "Built an Amazon Ads (PPC) console that suggests bids from each product’s profit margin, and a pricing tool with guardrails, what-if previews and human approval before any write (48 recommendations on live data, 0 guardrail violations).",
+      "Own order tracking and shipping: fixed 19 tracked production bugs, mostly in marketplace and inventory syncs, and stopped Shopify from advertising 1,457 units that could not be shipped.",
+      "Built SKU profit reports on Amazon DataKiosk with sales totals that match Seller Central; wrote 150+ SQL migrations.",
+      "Built a supplier messaging page that shows SMS, WhatsApp and email in one thread; the module ships with 433 passing tests.",
+      "Added Claude API features backed by checks in code: rules reject wrong competitor matches, a weekly image check flags wrong product photos, and review summaries drop any number not in the source.",
     ],
   },
   {
