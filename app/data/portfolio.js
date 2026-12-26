@@ -178,13 +178,13 @@ export const caseStudies = [
     title: "Social Share",
     summary:
       "Upload an image once and get back the crop every social platform wants — processed locally with sharp, owner-scoped on disk, quota-capped.",
-    headline: { value: "187", unit: "tests", note: "in ~5s, no keys, no database, no network" },
+    headline: { value: "195", unit: "tests", note: "in ~5s, no keys, no database, no network" },
     problem:
       "Re-cropping by hand for every platform is slow and inconsistent. The first build had a worse problem than that: every account was handed every other account’s Cloudinary publicId, because the video query was unscoped and uploads used the public delivery type.",
     built:
       "Images are decoded, auto-rotated, EXIF-stripped and re-encoded to WebP by sharp, then stored under `storage/uploads/<userId>/<id>.webp`, so a later read is scoped to the caller by the path itself. Moving off a hosted media API is what made the output dimensions testable at all — the suite asserts them rather than trusting a URL parameter. Auth runs in middleware and again inside every route handler, so protection does not depend on the matcher alone, and every query is filtered by user id.",
     measured: [
-      "187 assertions across 11 suites in about five seconds with no keys, no accounts, no database and no network",
+      "195 tests across 13 test files in about five seconds with no keys, no accounts, no database and no network",
       "A 119-byte SVG declaring `image/png` was decoded as an 8000×8000 image and cost 4,967ms of CPU; the format is now sniffed from the bytes",
       "A 250MB body was parsed in full at about 1GB RSS; metering the stream now returns 413 after 12MB and 28ms",
       "Upload is rate-limited per user, MIME-allowlisted, 10MB-capped and quota-checked, and writes the file before the row so a failed insert unlinks rather than orphans",
