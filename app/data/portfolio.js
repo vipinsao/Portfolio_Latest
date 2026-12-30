@@ -45,15 +45,16 @@ export const personalInfo = {
  *
  * A recruiter's first pass is measured in seconds, so the top of the page gets
  * the two things almost nobody else's portfolio has: a merged pull request
- * into a project I do not maintain, and a published evaluation whose result
+ * into a project I do not maintain (Trufos, where part of my code was kept), and a published evaluation whose result
  * contradicted my own design. Both are links, because a claim a reader has to
  * take on trust is worth nothing on a page like this.
  */
 export const proof = [
   {
-    label: "PR #12605",
-    text: "Merged into kestra — 30k+★ workflow engine, November 2025.",
-    href: "https://github.com/kestra-io/kestra/pull/12605",
+    label: "PR #416",
+    text:
+      "Merged into EXXETA Trufos, June 2025: I built the first version of HTTP header autocomplete and the maintainer refined it.",
+    href: "https://github.com/EXXETA/trufos/pull/416",
   },
   {
     label: "recall@5 95%",
@@ -232,7 +233,7 @@ export const experience = [
     period: "Jul 2023 — Dec 2025",
     bullets: [
       "Built and deployed full-stack applications end to end — Smart Ingredient Analyzer, Auth Service and Social Share among them — and went back to each in 2026 with an evaluation harness or a test suite that runs from a fresh clone.",
-      "Two merged pull requests into open-source projects I do not maintain.",
+      "Opened two pull requests in open-source projects I do not maintain. In Trufos the maintainer refined my first version and merged it; in kestra the maintainer replaced my guards with a simpler fix and merged that.",
       "Wrote three technical posts and published two documented n8n automation workflows.",
     ],
   },
@@ -240,22 +241,22 @@ export const experience = [
 
 export const openSource = [
   {
-    project: "kestra",
-    stars: "30k+★",
-    pr: "PR #12605",
-    merged: "Merged November 2025",
-    text:
-      "Picked up filed issue #12583: the Gantt view rendered “Invalid date” for executions that never started. Added defensive date parsing.",
-    href: "https://github.com/kestra-io/kestra/pull/12605",
-  },
-  {
     project: "EXXETA Trufos",
     stars: null,
     pr: "PR #416",
     merged: "Merged June 2025",
     text:
-      "HTTP header autocomplete for an open-source Electron REST client — +495/−74 across 8 files, over several rounds with the maintainer: a useMemo pass for re-render cost, then a rework from a portal-based dropdown to shadcn’s combobox.",
+      "Built the first version of HTTP header autocomplete for an Electron REST client, then split out a separate row component; the maintainer reworked the dropdown and merged it.",
     href: "https://github.com/EXXETA/trufos/pull/416",
+  },
+  {
+    project: "kestra",
+    stars: "30k+★",
+    pr: "PR #12605",
+    merged: "Merged November 2025",
+    text:
+      "Investigated issue #12583 (“Invalid date” in the Gantt view) and opened the pull request; the maintainer replaced my guards with a simpler fix and merged it.",
+    href: "https://github.com/kestra-io/kestra/pull/12605",
   },
 ];
 

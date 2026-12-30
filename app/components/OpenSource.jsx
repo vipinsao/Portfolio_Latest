@@ -21,7 +21,7 @@ export default function OpenSource() {
     <Section
       id="open-source"
       eyebrow="Open source"
-      title="Two patches merged into projects I do not maintain."
+      title="Contributions to projects I do not maintain."
     >
       <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
         {openSource.map((c) => (
